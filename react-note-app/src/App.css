@@ -1,0 +1,536 @@
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  padding: 20px;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.sidebar-header h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 24px;
+  font-weight: 700;
+  transition: color 0.25s ease;
+}
+
+.add-button {
+  width: 38px;
+  height: 38px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #111827;
+  color: #ffffff;
+
+  font-size: 24px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.add-button:hover {
+  background: #374151;
+  transform: scale(1.05);
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-input {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 10px 12px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+
+  background: #f9fafb;
+  color: #111827;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+.search-input:focus {
+  border-color: #9ca3af;
+}
+
+/* =========================
+   NOTE LIST
+========================= */
+
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.note-item {
+  display: grid;
+
+  /* The text can shrink, but delete button always keeps 36px */
+  grid-template-columns: minmax(0, 1fr) 36px;
+
+  gap: 4px;
+  width: 100%;
+  align-items: center;
+}
+
+.note-button {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+
+  padding: 12px;
+
+  color: #111827;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.note-button:hover {
+  background: #f3f4f6;
+}
+
+.note-button.active {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+}
+
+.note-button strong {
+  display: block;
+
+  overflow: hidden;
+
+  margin-bottom: 5px;
+
+  color: #111827;
+  font-size: 15px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  transition: color 0.25s ease;
+}
+
+.note-button span {
+  display: block;
+
+  min-width: 0;
+  overflow: hidden;
+
+  color: #6b7280;
+  font-size: 14px;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  transition: color 0.25s ease;
+}
+
+/* Delete button */
+
+.delete-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #9ca3af;
+
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.delete-button:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.empty-message {
+  margin-top: 10px;
+
+  color: #6b7280;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  transition: color 0.25s ease;
+}
+
+/* =========================
+   EDITOR
+========================= */
+
+.editor {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: 50px 7%;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.title-input {
+  width: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: #111827;
+
+  font-size: 42px;
+  font-weight: 700;
+
+  transition: color 0.25s ease;
+}
+
+.title-input::placeholder {
+  color: #9ca3af;
+}
+
+.content-input {
+  flex: 1;
+
+  width: 100%;
+  min-height: 500px;
+
+  margin-top: 25px;
+
+  border: none;
+  outline: none;
+  resize: none;
+
+  background: transparent;
+  color: #374151;
+
+  font-size: 18px;
+  line-height: 1.7;
+
+  transition: color 0.25s ease;
+}
+
+.content-input::placeholder {
+  color: #9ca3af;
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 15px;
+
+  color: #9ca3af;
+  font-size: 13px;
+
+  transition: color 0.25s ease;
+}
+
+.save-status {
+  margin-top: 15px;
+
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.empty-editor {
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.empty-editor h2 {
+  margin: 0 0 8px;
+
+  color: #111827;
+
+  transition: color 0.25s ease;
+}
+
+.empty-editor p {
+  margin: 0;
+
+  color: #6b7280;
+
+  transition: color 0.25s ease;
+}
+
+/* =========================
+   THEME TOGGLE
+========================= */
+
+.theme-button {
+  position: fixed;
+
+  top: 20px;
+  right: 20px;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: #111827;
+
+  font-size: 18px;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.theme-button:hover {
+  transform: scale(1.08);
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark .sidebar {
+  background: #111827;
+  border-color: #334155;
+}
+
+body.dark .sidebar-header h1 {
+  color: #f8fafc;
+}
+
+body.dark .add-button {
+  background: #f8fafc;
+  color: #111827;
+}
+
+body.dark .add-button:hover {
+  background: #e2e8f0;
+}
+
+/* Search */
+
+body.dark .search-input {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+body.dark .search-input::placeholder {
+  color: #94a3b8;
+}
+
+body.dark .search-input:focus {
+  border-color: #64748b;
+}
+
+/* Note list */
+
+body.dark .note-button {
+  color: #f8fafc;
+}
+
+body.dark .note-button:hover {
+  background: #1e293b;
+}
+
+body.dark .note-button.active {
+  background: #263449;
+  border-color: #475569;
+}
+
+body.dark .note-button strong {
+  color: #f8fafc;
+}
+
+body.dark .note-button span {
+  color: #94a3b8;
+}
+
+body.dark .delete-button {
+  color: #94a3b8;
+}
+
+body.dark .delete-button:hover {
+  background: #450a0a;
+  color: #f87171;
+}
+
+body.dark .empty-message {
+  color: #94a3b8;
+}
+
+/* Editor */
+
+body.dark .title-input {
+  color: #f8fafc;
+}
+
+body.dark .title-input::placeholder {
+  color: #64748b;
+}
+
+body.dark .content-input {
+  color: #e2e8f0;
+}
+
+body.dark .content-input::placeholder {
+  color: #64748b;
+}
+
+body.dark .editor-footer {
+  color: #94a3b8;
+}
+
+body.dark .save-status {
+  color: #94a3b8;
+}
+
+body.dark .empty-editor h2 {
+  color: #f8fafc;
+}
+
+body.dark .empty-editor p {
+  color: #94a3b8;
+}
+
+/* Theme button */
+
+body.dark .theme-button {
+  background: #1e293b;
+  border-color: #475569;
+  color: #f8fafc;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .editor {
+    min-height: 70vh;
+    padding: 30px 20px;
+  }
+
+  .title-input {
+    font-size: 30px;
+  }
+
+  .content-input {
+    min-height: 350px;
+    font-size: 16px;
+  }
+
+  .theme-button {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 450px) {
+  .sidebar {
+    padding: 15px;
+  }
+
+  .sidebar-header h1 {
+    font-size: 21px;
+  }
+
+  .editor {
+    padding: 25px 15px;
+  }
+
+  .title-input {
+    font-size: 26px;
+  }
+}
