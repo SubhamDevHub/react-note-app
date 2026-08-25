@@ -41,3 +41,29 @@ You can check your installed versions with:
 node -v
 npm -v
 git --version
+
+## Future Improvements
+
+- [ ] Rich text and Markdown editing
+- [ ] Tags and categories
+- [ ] Pin and favorite notes
+- [ ] Keyboard shortcuts
+- [ ] Note sorting and filtering
+- [ ] Import and export notes
+- [ ] Cloud synchronization
+- [ ] User authentication
+- [ ] Backend and database integration
+- [ ] Cross-device note synchronization
+
+## Author
+
+**Subham**
+
+GitHub: [@SubhamDevHub](https://github.com/SubhamDevHub)
+
+
+## License
+
+This project is licensed under the MIT License.
+
+See the [LICENSE](LICENSE) file for details.
